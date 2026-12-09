@@ -1,0 +1,124 @@
+#!/usr/bin/env bash
+# pre-commit — barrido de secretos sobre el índice, antes de que el commit exista.
+#
+# Por qué acá y no en el push: la protección contra publicación de GitHub actúa
+# en el push, cuando el secreto YA está dentro de un commit y sacarlo obliga a
+# reescribir historia. Este gancho actúa antes de que el commit exista.
+# Además, GitHub no la da: la organización está en plan free y en repositorios
+# privados esa función exige el complemento de pago (HTTP 422, 02/08/2026).
+#
+# ESTE ARCHIVO SE VERSIONA. Los ganchos no viajan en git, así que un clon nuevo
+# queda sin protección hasta que se corra, una sola vez:
+#
+#     git config core.hooksPath .githooks
+#
+# --redact es obligatorio: sin él, la herramienta que busca secretos los imprime
+# en pantalla, que es exactamente el error que se quiere evitar.
+#
+# -v es obligatorio por el motivo simétrico: sin él gitleaks solo imprime
+# 'leaks found: N' y no dice NI la regla NI el archivo, así que el mensaje de
+# abajo prometía un archivo señalado que nunca se señalaba. Añadido el
+# 07/08/2026. Los dos juntos son el punto: -v dice DÓNDE está y --redact
+# calla CUÁL es. Ninguno de los dos se quita sin quitar el otro sentido.
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "pre-commit: gitleaks no está instalado; no se puede verificar el índice." >&2
+  echo "  Instalalo en ~/.local/bin (ver CLAUDE.md) o saltá el gancho a conciencia" >&2
+  echo "  con 'git commit --no-verify', sabiendo que nadie va a revisar por vos." >&2
+  exit 1
+fi
+
+if ! gitleaks git --staged --no-banner --redact -v; then
+  echo >&2
+  echo "pre-commit: BLOQUEADO. gitleaks encontró algo en el índice." >&2
+  echo "  Arriba van la regla y el archivo. El valor NO se imprime a propósito:" >&2
+  echo "  abrí vos el archivo señalado." >&2
+  echo "  Si es un falso positivo, va a .gitleaksignore CON EL MOTIVO ESCRITO." >&2
+  echo "  Si es un secreto de verdad: sacalo del índice y ROTALO. Un secreto que" >&2
+  echo "  salió de tu control no se borra, se rota." >&2
+  exit 1
+fi
+
+# ---------------------------------------------------------------------------
+# CÓMO COMPROBAR QUE ESTE GANCHO SIRVE
+#
+# Un gancho que existe pero no corre es peor que ninguno: da la sensación de
+# estar protegido. Hay que verlo fallar.
+#
+# Generá un señuelo con forma de token personal de GitHub —el prefijo de tres
+# letras y raya baja seguido de 36 alfanuméricos— SIN escribirlo literal en
+# ningún archivo del repositorio, y probá con él:
+#
+#   python3 -c "import random,string; print('github_token: ' + 'gh'+'p_' + \
+#     ''.join(random.choices(string.ascii_letters+string.digits, k=36)))" \
+#     > prueba-gancho.txt
+#   git add -f prueba-gancho.txt && git commit -m "prueba que debe fallar"
+#   # debe ser RECHAZADO, con código de salida 1, regla `github-pat`
+#   git rm --cached prueba-gancho.txt && rm prueba-gancho.txt
+#
+# Comprobado en ESTE repositorio el 07/08/2026 con gitleaks 8.30.1: el señuelo
+# dispara la regla `github-pat` y el commit sale con código 1. El control
+# positivo —un cambio inocuo— pasa con código 0.
+#
+# El `-f` de `git add` NO es un detalle de comodidad, es parte del control.
+# Sin él, si el nombre del señuelo casa con una línea de .gitignore, git no
+# añade nada, el índice queda vacío y el gancho corre sobre nada: imprime
+# «0 commits scanned … no leaks found» y SALE CON CÓDIGO 0. El commit falla
+# igual, pero por «nothing to commit», no por el gancho — y esa distinción es
+# justo la que se pierde si solo se mira el código de salida del commit.
+# Medido el 07/08/2026 en los cinco repositorios.
+#
+# CINCO TRAMPAS:
+#
+# 1. La llave de ejemplo de la documentación de AWS —la que termina en
+#    "EXAMPLE"— NO sirve de señuelo: gitleaks la tiene en lista blanca a
+#    propósito, el commit PASA y parece que el gancho está roto cuando no lo
+#    está. El señuelo tiene que tener forma de secreto real sin ser uno.
+#
+# 2. Y una llave de acceso de AWS con forma válida TAMPOCO sirve ya. Este
+#    archivo documentó ese señuelo hasta el 07/08/2026, y ese día se midió en
+#    un repositorio de juguete con el gancho de estos tres repositorios: un
+#    identificador de AWS con el prefijo correcto y 16 caracteres detrás da
+#    «no leaks found», el gancho sale con código 0 y EL COMMIT SE CREA. O sea
+#    que el control negativo que este archivo prescribía no fallaba, y llevaba
+#    desde el 02/08/2026 leyéndose como «probado» sin haber probado nada.
+#
+#    Lo que sí dispara, medido el mismo día y en el mismo banco: el token de
+#    GitHub (`github-pat`) y el par completo de AWS —identificador Y secreto—.
+#    Ojo con el segundo: lo que salta es `generic-api-key` sobre la línea del
+#    secreto, no una regla de AWS sobre la del identificador. El identificador
+#    no aporta nada al hallazgo.
+#
+#    De ahí la regla, que vale más que el señuelo concreto: **el control
+#    negativo se vuelve a correr cuando cambia la versión de gitleaks.** Un
+#    control que dejó de fallar no es una buena noticia, es un control muerto.
+#
+# 3. No dejes el señuelo escrito literal en un comentario como éste. La primera
+#    versión de este archivo lo tenía, y el gancho se bloqueó a sí mismo al
+#    intentar comitearlo. Es la misma regla que rige en los CLAUDE.md: un valor
+#    con forma de secreto dentro de la documentación aparece como acierto en
+#    todos los barridos futuros, y ese ruido es lo que hace que se pase por alto
+#    uno de verdad.
+#
+# 4. El gancho dice «miralo vos en el archivo señalado» y NO señala ninguno.
+#    `gitleaks` sin `-v` solo imprime «leaks found: N»: ni regla, ni archivo, ni
+#    línea. Para saber qué disparó hay que volver a preguntarle a mano, sobre el
+#    mismo índice y antes de deshacer nada:
+#
+#      gitleaks git --staged --no-banner --redact -v
+#
+#    `--redact` mantiene el valor fuera de la pantalla —sale `REDACTED`— y aun
+#    así se leen `RuleID`, `File` y `Line`, que es lo único que hace falta.
+#
+# 5. El barrido manual son DOS barridos, y no miran lo mismo:
+#
+#      gitleaks git .    # el historial comiteado
+#      gitleaks dir .    # los archivos que hay en el disco ahora
+#
+#    `dir` NO respeta .gitignore —medido el 07/08/2026—, así que ve los
+#    archivos que git excluye a propósito, y ve también lo que todavía no está
+#    comiteado. Los dos pueden discrepar, y cuando discrepan el interesante es
+#    el segundo. Además, `.gitleaksignore` se escribe con la huella del barrido
+#    de git (`<commit>:<archivo>:<regla>:<línea>`) y por eso NO silencia el
+#    mismo hallazgo en `dir`: una excepción legítima reaparece en cada barrido
+#    de directorio y hay que saberlo para no perseguirla.
