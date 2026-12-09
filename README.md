@@ -101,10 +101,13 @@ over the REST API. The plugin therefore **validates early in `inc/` and escapes 
   contrast is the theme's pair. The focus ring is `currentColor`, the button's text colour, drawn on the page
   background: on a theme whose button text matches its page background, the ring will not show, and the theme must
   set one.
-- **FAQPage and search.** The JSON-LD is valid schema and helps any consumer of structured data. Since August 2023,
-  Google shows FAQ rich results only for well-known government and health sites, so for most sites it is not a rich
-  result. A page with two FAQ blocks gets one `FAQPage`, built from the first block's questions, because Google reads
-  one per page; merging them is a possible next step.
+- **FAQPage and search.** The JSON-LD is valid schema and helps any consumer of structured data. Google no longer
+  shows it as a rich result: in August 2023 it limited FAQ rich results to "well-known, authoritative government and
+  health websites" ([Search Central blog, 8 August 2023](https://developers.google.com/search/blog/2023/08/howto-faq-changes)),
+  and from 7 May 2026 it stopped showing them at all (Search Central changelog,
+  [8 May 2026](https://developers.google.com/search/updates#faq-deprecation) and
+  [15 June 2026](https://developers.google.com/search/updates#removing-faq-rich-result)); all read on 9 December 2026.
+  A page with two FAQ blocks gets one `FAQPage`, built from the first block's questions, because Google reads one per page; merging them is a possible next step.
 - The house rule on phone menus (a hamburger opening a full-height menu) governs a site's navigation and has nothing to
   apply to in these blocks.
 
@@ -159,6 +162,12 @@ ESLint, Stylelint, the build check and the e2e suite have no standing provoked r
   plugin's logic against those stubs. The real core and the late escaping in `render.php` are exercised only by the
   e2e suite.
 - e2e runs on the WordPress version wp-env installs (the latest), not on 6.6.
+- e2e runs on the default theme wp-env installs. That theme pins a search button (a template part styled
+  `is-style-sticky-bottom`) to the bottom right of the screen, and at 375px it sits on the first FAQ toggle when the
+  page loads: the square in the screenshots is the theme's, not this plugin's. The suite asserts that no plugin element
+  covers the toggle and that the toggle is on top once scrolled to the middle of the screen; the full-page screenshots
+  draw the theme's bar in the flow, because a full-page capture would pin it over unrelated content. Another theme's
+  fixed or sticky elements are not tested.
 - gitleaks runs only in the local hook, which each clone must turn on and `--no-verify` skips; CI has no secret scan.
 
 ## How to run it
