@@ -107,7 +107,7 @@ over the REST API. The plugin therefore **validates early in `inc/` and escapes 
   and from 7 May 2026 it stopped showing them at all (Search Central changelog,
   [8 May 2026](https://developers.google.com/search/updates#faq-deprecation) and
   [15 June 2026](https://developers.google.com/search/updates#removing-faq-rich-result)); all read on 9 December 2026.
-  A page with two FAQ blocks gets one `FAQPage`, built from the first block that has a complete question and answer; merging them is a possible next step.
+  A page with two FAQ blocks gets one `FAQPage`, built from the first block that has schema on and a complete question and answer; merging them is a possible next step.
 - The house rule on phone menus (a hamburger opening a full-height menu) governs a site's navigation and has nothing to
   apply to in these blocks.
 

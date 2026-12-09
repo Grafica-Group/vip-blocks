@@ -9,8 +9,13 @@
 ## 0. Premise
 
 Read at 11:41 CST (`date`): after `git fetch`, HEAD = origin/main = `452290a`, tree clean. Its run, 48251498403, was
-success. `bin/lanes` showed no lane on this repository: C2271 and C2273 ended with exit 0 (C2254 reads NO-WRAPPER and was
-not touched). Premise held.
+success. `bin/lanes` was first read at 11:41 through `head -30`, so I saw 29 of 56 rows, ending at C2273; the claim «no lane
+on this repository» rested on a cut list. I read it again, whole, unpiped, exit 0, at 11:57 (61 lanes, 8 running):
+by working directory (`lsof`, no command lines printed) the only running process in this repository was this lane's
+own, C2315; the others sit in `grafica-website`, `gestion` and `_scratch`. `git log origin/main` shows only this lane's
+commits since the premise, and every push of mine was a fast-forward. C2271 and C2273 read ENDED with exit 0; C2254 reads NO-WRAPPER and was not touched.
+Premise held, but established at 11:57, not at the start; the C2313 lane (portfolio review, in `_scratch`) was
+running from 11:40 and may have read this repository meanwhile; I did not check what it read.
 
 Open items taken from C2273's report, section 5, and its pointer:
 
@@ -77,12 +82,17 @@ pre-commit hook ran on each commit: no leaks.
 2. The commit address `luis [at] grafica.group` on every commit.
 3. The seven older artefacts of earlier runs expire on 23/12; deleting them sooner is irreversible.
 4. `c2271-probe` and now `control/e2e-red` stay on the remote. Deleting a branch was not in this commission.
-5. Prettier reports `README.md` (it did before this session too; CI does not run it). Left.
+5. README line 110 left out the `schema`-off case that C2273 found and the new comment names; it now reads «the first
+   block that has schema on and a complete question and answer» (`README.md`, same push as this report).
+6. Prettier reports `README.md` (it did before this session too; CI does not run it). Left.
 
 Method failure: my first red for the comment was aimed at a sentence PHPCS does not read, and it passed; only reading
 exit 0 where I expected 1 showed it. Two status reads went through `tail` and I read them with zsh's `pipestatus`, not
 unpiped. I proved the trace exclusion works but not the thing it excludes: no trace was seen to be written, only
-inferred from the config.
+inferred from the config. The lanes read of the premise was first cut by `head -30` and its status read through that pipe; the full read came 16
+minutes in. `git rev-parse --short HEAD origin/main` failed with «Needed a single revision», the quirk CLAUDE.md names. A
+shell line of mine to count commits was malformed (its exit and the scan's own count were still read), and my check for
+addresses printed 4 plain ones in the other report, and I shipped it before reading that.
 PARA: none — the report lives in the vip-blocks repository, reports/; no client or project folder in PARA is touched by this lane
 
-Deposit bytes above this line: 6404 · sha256 above this line: f2bead8a62129d5c21c0aa6555ea5d6ef357d21d89e3e4beec497821082070bf
+Deposit bytes above this line: 7769 · sha256 above this line: d630282b7a9b9863d63775606a277f16b2f8c39f23daeb4ee2979d06e28e6760
