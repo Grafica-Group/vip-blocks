@@ -1,7 +1,7 @@
 # Commission 2271 · vip-blocks: the square over the first FAQ toggle, the FAQ rich-result line, ready to go public
 
 Claude Code headless (claude -p), Opus 5.5, in vip-blocks · plan row 15 · sent by PM 12.09.01 · opened 09/12/2026
-00:50 CST, report written 01:05 CST (clock read). The visibility is not changed here: the PM flips it after Luis's yes.
+00:50 CST, report written 01:04 CST (clock read; a first version said 01:05, ahead of the clock, corrected). The visibility is not changed here: the PM flips it after Luis's yes.
 
 **Premise, checked first.** origin/main was 6ca2bed; its newest CI run on main, 48234133557, read `success` and
 `gh run view 48234133557 --exit-status` exit 0, headSha 6ca2bed.
@@ -117,4 +117,4 @@ Method failure: my first «visitor» context was not a visitor. In this runner, 
 admin storage state, and only the screenshot's admin bar showed it. A logged-out comparison I believed I had run had
 not run; the test now asserts the login state. Also, one gitleaks exit status was first read through `tail`.
 PARA: none — the report lives in the vip-blocks repository, reports/; no client or project folder in PARA is touched by this lane
-SEAL sha256=c99eb4b1670cce5adafe76b82c25e1aeed419773f35a7d27d1696a47fe8e158c bytes=9019 — over every byte above this line, the newline before it included
+SEAL sha256=bb886cf311506ece3b9ce5c13af9c7321cb4e7e292d02578bff9849dd39e2589 bytes=9078 — over every byte above this line, the newline before it included
