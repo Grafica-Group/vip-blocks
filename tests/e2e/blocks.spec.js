@@ -336,3 +336,13 @@ test.describe( 'Editor', () => {
 		expect( results.violations ).toEqual( [] );
 	} );
 } );
+
+// Planted failure, never merged. Branch control/e2e-red exists so the e2e job
+// has a standing red, and so the artefact of a failed run can be listed to
+// check it holds no trace.zip and no storage-states/admin.json.
+test( 'planted failure: a page opens, then the assertion fails', async ( {
+	page,
+} ) => {
+	await page.goto( '/' );
+	expect( 1 ).toBe( 2 );
+} );
