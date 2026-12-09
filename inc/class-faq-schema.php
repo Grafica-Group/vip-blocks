@@ -73,7 +73,8 @@ class Faq_Schema {
 	}
 
 	/**
-	 * Reset the claim. Tests only; a request never needs it.
+	 * Reset the claim. Called by tests; a site that renders several posts in one
+	 * request may call it on loop_start (see the README, Known limit).
 	 *
 	 * @return void
 	 */

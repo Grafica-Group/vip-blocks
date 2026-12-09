@@ -19,6 +19,10 @@ export function isAllowedBookingUrl( url ) {
 	if ( value === '' || /[\u0000-\u001F\u007F\s]/.test( value ) ) {
 		return false;
 	}
+	// Browsers read a backslash as a slash, so "/\host" would leave the site.
+	if ( value.includes( '\\' ) ) {
+		return false;
+	}
 	if ( value.startsWith( '/' ) && ! value.startsWith( '//' ) ) {
 		return true;
 	}

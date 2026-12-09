@@ -40,6 +40,10 @@ class Booking_Url {
 		if ( '' === $url || preg_match( '/[\x00-\x1F\x7F\s]/', $url ) ) {
 			return false;
 		}
+		// Browsers read a backslash as a slash, so "/\host" would leave the site; no booking link needs one.
+		if ( str_contains( $url, '\\' ) ) {
+			return false;
+		}
 		if ( str_starts_with( $url, '/' ) && ! str_starts_with( $url, '//' ) ) {
 			return true; // Same-site path.
 		}

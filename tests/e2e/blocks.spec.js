@@ -161,7 +161,7 @@ test.describe( 'Front end', () => {
 		expect( results.violations ).toEqual( [] );
 	} );
 
-	for ( const width of [ 375, 768, 1280 ] ) {
+	for ( const width of [ 375, 768, 770, 1024, 1280 ] ) {
 		test( `screenshot at ${ width }px`, async ( { page } ) => {
 			await page.setViewportSize( { width, height: 900 } );
 			await page.goto( link );

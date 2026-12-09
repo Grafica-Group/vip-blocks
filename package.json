@@ -11,8 +11,7 @@
 		"build",
 		"inc",
 		"languages",
-		"vip-blocks.php",
-		"readme.txt"
+		"vip-blocks.php"
 	],
 	"scripts": {
 		"build": "wp-scripts build --webpack-copy-php",
