@@ -1,0 +1,71 @@
+/*
+ * Booking call to action. The button uses the theme's .wp-element-button
+ * colours, so its contrast is the theme's; the plugin adds size, centring
+ * and focus only.
+ */
+.wp-block-vip-blocks-booking-cta {
+	min-width: 0;
+
+	&__text {
+		overflow-wrap: anywhere;
+	}
+
+	&__button,
+	&__float {
+		display: inline-flex;
+		align-items: center; // Design Reviewer Checklist: text sits vertically centred.
+		justify-content: center;
+		min-height: 44px;
+		max-width: 100%;
+		text-align: center;
+		text-decoration: none;
+		overflow-wrap: anywhere;
+
+		&:focus-visible {
+			outline: 3px solid currentcolor;
+			outline-offset: 3px;
+		}
+	}
+
+	// Desktop and tablet never show the floating copy.
+	&__float {
+		display: none;
+	}
+
+	// DS29: phones only, floating, no bar or background band behind it.
+	@media (max-width: 768px) {
+		&__float:not([hidden]) {
+			display: inline-flex;
+			position: fixed;
+			right: 1rem;
+			bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+			z-index: 50;
+			box-shadow: 0 4px 16px rgb(0 0 0 / 25%);
+		}
+	}
+
+	@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+		&__float:not([hidden]) {
+			animation: vip-blocks-float-in 200ms ease-out;
+		}
+	}
+}
+
+// WCAG 2.4.11: keep focused elements clear of the floating button.
+@media (max-width: 768px) {
+	html.vip-blocks-has-float {
+		scroll-padding-bottom: 5rem;
+	}
+}
+
+@keyframes vip-blocks-float-in {
+	from {
+		opacity: 0;
+		transform: translateY(0.5rem);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}

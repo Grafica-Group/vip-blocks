@@ -68,8 +68,8 @@ class FaqSchemaTest extends TestCase {
 						'question' => '',
 						'answer'   => '',
 					),
-				) 
-			) 
+				)
+			)
 		);
 	}
 

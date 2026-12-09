@@ -1,0 +1,63 @@
+/*
+ * FAQ accordion. Colours inherit from the theme (currentColor), so contrast
+ * follows the theme's own text and background pair.
+ */
+.wp-block-vip-blocks-faq {
+	&__items {
+		display: grid;
+		gap: 0;
+		border-top: 1px solid currentcolor;
+	}
+}
+
+.wp-block-vip-blocks-faq-item {
+	border-bottom: 1px solid currentcolor;
+	min-width: 0;
+
+	&__question {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		min-height: 44px; // WCAG 2.5.8 asks 24px; 44px keeps thumbs comfortable.
+		padding: 0.75rem 0;
+		cursor: pointer;
+		font-weight: 600;
+		overflow-wrap: anywhere;
+		list-style: none;
+
+		&::-webkit-details-marker {
+			display: none;
+		}
+
+		// The +/- marker is decorative; <details> already announces its state.
+		&::after {
+			content: "+";
+			flex: none;
+			font-size: 1.25em;
+			line-height: 1;
+		}
+
+		&:focus-visible {
+			outline: 3px solid currentcolor;
+			outline-offset: 2px;
+		}
+	}
+
+	&[open] > &__question::after {
+		content: "\2212";
+	}
+
+	&__answer {
+		padding: 0 0 1rem;
+		overflow-wrap: anywhere;
+
+		> :first-child {
+			margin-top: 0;
+		}
+
+		> :last-child {
+			margin-bottom: 0;
+		}
+	}
+}

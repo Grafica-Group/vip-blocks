@@ -1,0 +1,36 @@
+{
+	"name": "vip-blocks",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Three Gutenberg blocks built to WordPress VIP coding standards.",
+	"license": "GPL-2.0-or-later",
+	"engines": {
+		"node": ">=22.22.2"
+	},
+	"files": [
+		"build",
+		"inc",
+		"languages",
+		"vip-blocks.php",
+		"readme.txt"
+	],
+	"scripts": {
+		"build": "wp-scripts build --webpack-copy-php",
+		"start": "wp-scripts start --webpack-copy-php",
+		"lint:js": "wp-scripts lint-js src tests/js tests/e2e",
+		"lint:css": "wp-scripts lint-style \"src/**/*.scss\"",
+		"test:unit": "wp-scripts test-unit-jest",
+		"test:e2e": "wp-scripts test-playwright",
+		"check:build": "node bin/check-build.mjs",
+		"wp-env": "wp-env",
+		"make-pot": "wp-env run cli --env-cwd=wp-content/plugins/vip-blocks wp i18n make-pot . languages/vip-blocks.pot --exclude=node_modules,vendor,src,tests"
+	},
+	"devDependencies": {
+		"@axe-core/playwright": "^4.14.1",
+		"@playwright/test": "^1.65.2",
+		"@wordpress/e2e-test-utils-playwright": "^3.4.0",
+		"@wordpress/env": "^12.3.0",
+		"@wordpress/scripts": "^37.3.0",
+		"jest": "^30.5.2"
+	}
+}

@@ -28,19 +28,12 @@ class BookingUrlTest extends TestCase {
 	}
 
 	/**
-	 * Data: allowed.
+	 * Data: allowed, from the shared fixture.
 	 *
 	 * @return array<int, array<int, string>>
 	 */
 	public static function allowed_urls(): array {
-		return array(
-			array( 'https://cal.example.com/book' ),
-			array( 'http://example.com' ),
-			array( 'mailto:hello@example.com' ),
-			array( 'tel:+50422223333' ),
-			array( '/contact/' ),
-			array( '#book' ),
-		);
+		return array_map( static fn( $url ) => array( $url ), self::fixture()['allowed'] );
 	}
 
 	/**
@@ -56,23 +49,26 @@ class BookingUrlTest extends TestCase {
 	}
 
 	/**
-	 * Data: refused.
+	 * Data: refused, from the shared fixture plus non-string values.
 	 *
 	 * @return array<int, array<int, mixed>>
 	 */
 	public static function refused_urls(): array {
-		return array(
-			array( 'javascript:alert(1)' ),
-			array( 'JaVaScRiPt:alert(1)' ),
-			array( "java\tscript:alert(1)" ),
-			array( 'data:text/html,<script>alert(1)</script>' ),
-			array( '//evil.example.com' ),
-			array( 'https://' ),
-			array( 'mailto:' ),
-			array( '' ),
-			array( null ),
-			array( array( 'https://example.com' ) ),
-		);
+		$cases   = array_map( static fn( $url ) => array( $url ), self::fixture()['refused'] );
+		$cases[] = array( null );
+		$cases[] = array( array( 'https://example.com' ) );
+		$cases[] = array( 42 );
+		return $cases;
+	}
+
+	/**
+	 * The URL cases shared with the Jest suite.
+	 *
+	 * @return array{allowed: string[], refused: string[]}
+	 */
+	private static function fixture(): array {
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local fixture, test only.
+		return json_decode( (string) file_get_contents( dirname( __DIR__, 2 ) . '/fixtures/booking-urls.json' ), true );
 	}
 
 	/**

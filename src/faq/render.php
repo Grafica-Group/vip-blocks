@@ -34,7 +34,7 @@ foreach ( $block->inner_blocks as $vip_blocks_inner ) {
 				array(
 					'em'     => array(),
 					'strong' => array(),
-				) 
+				)
 			)
 		);
 		?>
@@ -49,7 +49,7 @@ foreach ( $block->inner_blocks as $vip_blocks_inner ) {
 	if ( ! empty( $attributes['schema'] ) ) {
 		$vip_blocks_schema = Faq_Schema::build( $vip_blocks_pairs );
 		if ( null !== $vip_blocks_schema && Faq_Schema::claim() ) {
-			// JSON_HEX_TAG turns < and > into < and >, so no answer text can close the script element.
+			// JSON_HEX_TAG writes < and > as unicode escapes, so no answer text can close the script element.
 			wp_print_inline_script_tag(
 				(string) wp_json_encode( $vip_blocks_schema, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ),
 				array( 'type' => 'application/ld+json' )

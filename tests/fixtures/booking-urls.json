@@ -1,0 +1,32 @@
+{
+	"_comment": "Read by tests/php/unit/BookingUrlTest.php and tests/js/booking-url.test.js, so the editor's warning and the server's refusal are proven to agree.",
+	"allowed": [
+		"https://cal.example.com/book",
+		"http://example.com",
+		"HTTPS://EXAMPLE.COM/Book",
+		"  https://example.com/padded  ",
+		"mailto:hello@example.com",
+		"tel:+50422223333",
+		"/contact/",
+		"#book"
+	],
+	"refused": [
+		"javascript:alert(1)",
+		"JaVaScRiPt:alert(1)",
+		"java\tscript:alert(1)",
+		"java\nscript:alert(1)",
+		"vbscript:msgbox(1)",
+		"data:text/html,<script>alert(1)</script>",
+		"//evil.example.com",
+		"https://",
+		"https:example.com",
+		"http:/example.com",
+		"https:?x",
+		"https:#x",
+		"https://exa mple.com",
+		"mailto:",
+		"ftp://example.com",
+		"contact",
+		""
+	]
+}
