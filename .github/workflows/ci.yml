@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# The jobs are independent on purpose: a red run shows every failing check at
+# once instead of stopping at the first.
+jobs:
+  phpcs:
+    name: PHPCS (WordPress VIP + WPCS)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: composer:v2, cs2pr
+          coverage: none
+      - run: composer install --no-interaction --no-progress
+      - name: PHPCS
+        run: vendor/bin/phpcs -q --report-full --report-checkstyle=phpcs.xml
+      - name: Annotate
+        if: always()
+        run: test -f phpcs.xml && cs2pr phpcs.xml || true
+
+  phpunit:
+    name: PHPUnit (PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: [ '8.2', '8.4' ]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer:v2
+          coverage: none
+      - run: composer install --no-interaction --no-progress
+      - run: vendor/bin/phpunit -c phpunit.xml.dist
+
+  js:
+    name: JS lint, Jest, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint:js
+      - run: npm run lint:css
+      - run: npm run test:unit
+      - run: npm run build
+      - run: npm run check:build
+
+  e2e:
+    name: Playwright e2e (wp-env)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      # Without a build the plugin registers no blocks and every test would
+      # fail for the wrong reason.
+      - run: npm run build
+      - run: npx playwright install chromium --with-deps
+      - run: npm run wp-env start
+      - run: npm run test:e2e
+      - name: Upload screenshots and traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-artifacts
+          path: artifacts/
+          retention-days: 14
