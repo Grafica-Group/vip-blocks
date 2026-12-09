@@ -8,8 +8,9 @@
 namespace VipBlocks;
 
 /**
- * Builds schema.org FAQPage data. Google reads one FAQPage per page, so the
- * first FAQ block on a request claims it and later ones render without it.
+ * Builds schema.org FAQPage data. A request prints one FAQPage: the first FAQ
+ * block that has schema on and a complete question and answer claims it, and
+ * later ones render without it. Merging them is not done.
  */
 class Faq_Schema {
 
