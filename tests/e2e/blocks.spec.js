@@ -11,6 +11,52 @@ const SHOTS = path.join(
 	'screenshots'
 );
 
+// Which element is on top at the first toggle's +/- marker, and every visible
+// fixed or sticky element on the page, with the stylesheet that positions it.
+const probeMarker = ( page ) =>
+	page.evaluate( () => {
+		const summary = document.querySelector(
+			'.wp-block-vip-blocks-faq-item summary'
+		);
+		const r = summary.getBoundingClientRect();
+		const x = r.right - 8;
+		const y = r.top + r.height / 2;
+		const describe = ( el ) => {
+			const cs = window.getComputedStyle( el );
+			return {
+				tag: el.tagName.toLowerCase(),
+				id: el.id,
+				cls: String( el.className ),
+				position: cs.position,
+				z: cs.zIndex,
+				rect: el.getBoundingClientRect().toJSON(),
+				parentId: el.closest( '[id]' )?.id || '',
+				html: el.outerHTML.slice( 0, 300 ),
+			};
+		};
+		const fixed = [ ...document.querySelectorAll( 'body *' ) ]
+			.filter( ( el ) => {
+				const pos = window.getComputedStyle( el ).position;
+				const box = el.getBoundingClientRect();
+				return (
+					( pos === 'fixed' || pos === 'sticky' ) &&
+					box.width > 0 &&
+					box.height > 0
+				);
+			} )
+			.map( describe );
+		const top = document.elementFromPoint( x, y );
+		return {
+			point: { x, y },
+			onTop: summary.contains( top ),
+			hits: document
+				.elementsFromPoint( x, y )
+				.slice( 0, 4 )
+				.map( describe ),
+			fixed,
+		};
+	} );
+
 const attrs = ( value ) => JSON.stringify( value );
 
 const faq = ( heading, pairs ) =>
@@ -159,6 +205,39 @@ test.describe( 'Front end', () => {
 			.withTags( WCAG )
 			.analyze();
 		expect( results.violations ).toEqual( [] );
+	} );
+
+	// Checklist overlap and focus items: nothing may sit on the first FAQ
+	// toggle at a phone width, for a visitor or a logged-in editor.
+	test( 'nothing covers the first FAQ toggle at 375px', async ( {
+		page,
+		browser,
+	} ) => {
+		const visitor = await browser.newContext();
+		const anon = await visitor.newPage();
+		const cases = [
+			[ 'admin', page ],
+			[ 'visitor', anon ],
+		];
+		const seen = {};
+		for ( const [ who, tab ] of cases ) {
+			await tab.setViewportSize( { width: 375, height: 900 } );
+			await tab.goto( link );
+			await tab
+				.locator( '.wp-block-vip-blocks-faq-item' )
+				.first()
+				.locator( 'summary' )
+				.click();
+			seen[ who ] = await probeMarker( tab );
+			// eslint-disable-next-line no-console
+			console.log( `PROBE ${ who } ${ JSON.stringify( seen[ who ] ) }` );
+			await tab.screenshot( {
+				path: path.join( SHOTS, `toggle-375-${ who }.png` ),
+			} );
+		}
+		await visitor.close();
+		expect( seen.visitor.onTop ).toBe( true );
+		expect( seen.admin.onTop ).toBe( true );
 	} );
 
 	for ( const width of [ 375, 768, 770, 1024, 1280 ] ) {
