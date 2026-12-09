@@ -140,7 +140,7 @@ not hide another:
 4. Playwright e2e in wp-env: front end, keyboard, axe, five widths, the `javascript:` URL, and the editor inserting the
    three blocks and passing axe on them.
 
-**The reds provoked on purpose.** A green is trusted only next to a red that proves the check can fail. Three are
+**The reds provoked on purpose.** A green is trusted only next to a red that proves the check can fail. Four are
 provoked:
 
 - **PHPCS: branch `control/phpcs-red`.** Commit `81e17cc` adds `inc/planted-violation.php`, which echoes a superglobal
@@ -148,12 +148,17 @@ provoked:
   undefined-superglobal-index sniff; every other job stays green. The branch is **never merged** and stays in the
   repository as the standing proof that the PHPCS gate is live, so the repository always shows one red branch, on
   purpose. Re-run its workflow to see it fail again.
+- **e2e: branch `control/e2e-red`.** Commit `7fdc0ff` adds one test that opens a page and then asserts `1` is `2`.
+  Its CI run (48364968846) fails in the Playwright job alone; the other four jobs stay green. It is never merged. The
+  same run is the control for the artefact upload: its `e2e-artifacts` holds the screenshots and the failed test's
+  screenshot, error context and retry video, and no `trace.zip` and no `storage-states/admin.json`. The base config
+  records a trace on failure, so the exclusion in `ci.yml` is what keeps it out.
 - **Secrets: the pre-commit hook.** `.githooks/pre-commit` runs gitleaks over the staged changes, redacted and verbose.
   Its control is a decoy token added with `git add -f`, which the hook must block.
 - **Unit tests: the URL fixture.** The backslash rows above were added first and failed three tests in PHPUnit and
   three in Jest before the fix made both pass.
 
-ESLint, Stylelint, the build check and the e2e suite have no standing provoked red in this repository.
+ESLint, Stylelint and the build check have no standing provoked red in this repository.
 
 **What is not tested.**
 
