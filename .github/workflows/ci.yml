@@ -87,5 +87,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: e2e-artifacts
-          path: artifacts/
+          # Not artifacts/storage-states/: it holds the wp-env admin login. Not
+          # trace.zip: a trace records the browser context, cookies included.
+          path: |
+            artifacts/screenshots/
+            artifacts/test-results/
+            !artifacts/test-results/**/trace.zip
           retention-days: 14
