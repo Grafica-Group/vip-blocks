@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "vip-blocks/faq",
+	"version": "1.0.0",
+	"title": "FAQ accordion",
+	"category": "text",
+	"icon": "editor-help",
+	"description": "Questions and answers that open in place, with FAQPage structured data.",
+	"keywords": [ "faq", "accordion", "questions" ],
+	"textdomain": "vip-blocks",
+	"attributes": {
+		"heading": { "type": "string", "default": "" },
+		"headingLevel": { "type": "integer", "default": 2, "enum": [ 2, 3, 4 ] },
+		"schema": { "type": "boolean", "default": true }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide" ],
+		"spacing": { "margin": true, "padding": true },
+		"color": { "background": true, "text": true }
+	},
+	"allowedBlocks": [ "vip-blocks/faq-item" ],
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

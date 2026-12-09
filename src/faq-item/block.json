@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "vip-blocks/faq-item",
+	"version": "1.0.0",
+	"title": "FAQ question",
+	"category": "text",
+	"icon": "editor-help",
+	"description": "One question and its answer.",
+	"parent": [ "vip-blocks/faq" ],
+	"textdomain": "vip-blocks",
+	"attributes": {
+		"question": { "type": "string", "default": "" },
+		"answer": { "type": "string", "default": "" }
+	},
+	"supports": { "html": false, "reusable": false },
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

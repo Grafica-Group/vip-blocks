@@ -1,0 +1,40 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "vip-blocks/figures",
+	"version": "1.0.0",
+	"title": "Case-study figures",
+	"category": "design",
+	"icon": "chart-bar",
+	"description": "Up to six headline results from a case study, each a figure and what it measures.",
+	"keywords": [ "stats", "numbers", "results", "case study" ],
+	"textdomain": "vip-blocks",
+	"attributes": {
+		"heading": { "type": "string", "default": "" },
+		"headingLevel": { "type": "integer", "default": 2, "enum": [ 2, 3, 4 ] },
+		"items": {
+			"type": "array",
+			"default": [ { "value": "", "prefix": "", "suffix": "", "label": "" } ],
+			"items": {
+				"type": "object",
+				"properties": {
+					"value": { "type": "string" },
+					"prefix": { "type": "string" },
+					"suffix": { "type": "string" },
+					"label": { "type": "string" }
+				}
+			}
+		},
+		"source": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": true, "padding": true },
+		"color": { "background": true, "text": true }
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

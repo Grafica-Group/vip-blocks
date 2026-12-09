@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "vip-blocks/booking-cta",
+	"version": "1.0.0",
+	"title": "Booking call to action",
+	"category": "design",
+	"icon": "calendar-alt",
+	"description": "A heading, one line and a booking button, with an optional floating button on phones.",
+	"keywords": [ "cta", "book", "appointment", "call" ],
+	"textdomain": "vip-blocks",
+	"attributes": {
+		"heading": { "type": "string", "default": "" },
+		"headingLevel": { "type": "integer", "default": 2, "enum": [ 2, 3, 4 ] },
+		"text": { "type": "string", "default": "" },
+		"buttonLabel": { "type": "string", "default": "" },
+		"url": { "type": "string", "default": "" },
+		"floatOnPhones": { "type": "boolean", "default": false }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": true, "padding": true },
+		"color": { "background": true, "text": true, "button": true }
+	},
+	"editorScript": "file:./index.js",
+	"viewScript": "file:./view.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

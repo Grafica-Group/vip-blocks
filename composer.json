@@ -1,0 +1,38 @@
+{
+	"name": "grafica-group/vip-blocks",
+	"description": "Three Gutenberg blocks built to WordPress VIP coding standards: FAQ accordion with FAQPage schema, case-study figures, booking call to action.",
+	"type": "wordpress-plugin",
+	"license": "GPL-2.0-or-later",
+	"require": {
+		"php": ">=8.1"
+	},
+	"require-dev": {
+		"automattic/vipwpcs": "^3.0",
+		"wp-coding-standards/wpcs": "^3.1",
+		"phpcompatibility/phpcompatibility-wp": "^2.1",
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+		"phpunit/phpunit": "^9.6",
+		"yoast/phpunit-polyfills": "^2.0",
+		"brain/monkey": "^2.6"
+	},
+	"autoload-dev": {
+		"psr-4": {
+			"VipBlocks\\Tests\\": "tests/php/"
+		}
+	},
+	"config": {
+		"platform": {
+			"php": "8.2.0"
+		},
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true
+		},
+		"sort-packages": true
+	},
+	"scripts": {
+		"lint": "phpcs",
+		"lint:fix": "phpcbf",
+		"test:unit": "phpunit -c phpunit.xml.dist",
+		"test:integration": "phpunit -c phpunit-integration.xml.dist"
+	}
+}

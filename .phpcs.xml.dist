@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<ruleset name="VIP Blocks">
+	<description>WordPress VIP coding standards for the VIP Blocks plugin.</description>
+
+	<file>.</file>
+	<exclude-pattern>/vendor/*</exclude-pattern>
+	<exclude-pattern>/node_modules/*</exclude-pattern>
+	<exclude-pattern>/build/*</exclude-pattern>
+	<exclude-pattern>/tests/e2e/*</exclude-pattern>
+	<exclude-pattern>/artifacts/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+	<arg name="parallel" value="8"/>
+
+	<!-- VIP: the platform's own rules (VIP Go) and the minimum every VIP review applies. -->
+	<rule ref="WordPress-VIP-Go"/>
+	<rule ref="WordPressVIPMinimum"/>
+
+	<!-- WordPress Coding Standards, full set: Core, Docs and Extra. -->
+	<rule ref="WordPress"/>
+
+	<!-- The PHP versions the plugin header promises. -->
+	<config name="testVersion" value="8.2-"/>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<config name="minimum_wp_version" value="6.6"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="vip-blocks"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- Core builds this string with esc_attr() on every value (wp-includes/class-wp-block-supports.php). -->
+	<rule ref="WordPress.Security.EscapeOutput">
+		<properties>
+			<property name="customAutoEscapedFunctions" type="array">
+				<element value="get_block_wrapper_attributes"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="VipBlocks"/>
+				<element value="vip_blocks"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- Test doubles stand in for core, so they call the PHP functions core wraps. -->
+	<rule ref="WordPress.WP.AlternativeFunctions">
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPressVIPMinimum.Functions.StripTags">
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound">
+		<exclude-pattern>/tests/php/bootstrap.php</exclude-pattern>
+	</rule>
+
+	<!-- Tests follow PHPUnit's naming, not WordPress's file naming. -->
+	<rule ref="WordPress.Files.FileName">
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+</ruleset>
