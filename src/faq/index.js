@@ -45,13 +45,18 @@ function Edit( { attributes, setAttributes } ) {
 					/>
 					<ToggleControl
 						__nextHasNoMarginBottom
-						label={ __( 'Add FAQPage structured data', 'vip-blocks' ) }
+						label={ __(
+							'Add FAQPage structured data',
+							'vip-blocks'
+						) }
 						help={ __(
 							'Only the first FAQ block on a page outputs it.',
 							'vip-blocks'
 						) }
 						checked={ schema }
-						onChange={ ( value ) => setAttributes( { schema: value } ) }
+						onChange={ ( value ) =>
+							setAttributes( { schema: value } )
+						}
 					/>
 				</PanelBody>
 			</InspectorControls>
@@ -61,7 +66,9 @@ function Edit( { attributes, setAttributes } ) {
 					className="wp-block-vip-blocks-faq__heading"
 					value={ heading }
 					allowedFormats={ [ 'core/bold', 'core/italic' ] }
-					onChange={ ( value ) => setAttributes( { heading: value } ) }
+					onChange={ ( value ) =>
+						setAttributes( { heading: value } )
+					}
 					placeholder={ __( 'Heading (optional)', 'vip-blocks' ) }
 				/>
 				<div { ...innerBlocksProps } />

@@ -35,6 +35,7 @@ if ( '' !== $vip_blocks_heading ) {
 		);
 		?>
 	<?php endif; ?>
+	<?php // role="list": Safari drops list semantics under list-style: none. ?>
 	<ul class="wp-block-vip-blocks-figures__list" role="list">
 		<?php foreach ( $vip_blocks_items as $vip_blocks_item ) : ?>
 			<li class="wp-block-vip-blocks-figures__item">

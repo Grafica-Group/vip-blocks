@@ -15,7 +15,7 @@ export function isAllowedBookingUrl( url ) {
 	}
 	const value = url.trim();
 	// Control characters and whitespace are refused outright, as on the server.
-	// eslint-disable-next-line no-control-regex
+
 	if ( value === '' || /[\u0000-\u001F\u007F\s]/.test( value ) ) {
 		return false;
 	}

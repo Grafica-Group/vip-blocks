@@ -17,7 +17,7 @@
 	"scripts": {
 		"build": "wp-scripts build --webpack-copy-php",
 		"start": "wp-scripts start --webpack-copy-php",
-		"lint:js": "wp-scripts lint-js src tests/js tests/e2e",
+		"lint:js": "wp-scripts lint-js src tests bin",
 		"lint:css": "wp-scripts lint-style \"src/**/*.scss\"",
 		"test:unit": "wp-scripts test-unit-jest",
 		"test:e2e": "wp-scripts test-playwright",

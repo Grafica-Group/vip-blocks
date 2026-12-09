@@ -44,7 +44,9 @@ function Edit( { attributes, setAttributes } ) {
 							'vip-blocks'
 						) }
 						value={ url }
-						onChange={ ( value ) => setAttributes( { url: value } ) }
+						onChange={ ( value ) =>
+							setAttributes( { url: value } )
+						}
 					/>
 					{ urlRefused && (
 						<Notice status="warning" isDismissible={ false }>
@@ -56,7 +58,10 @@ function Edit( { attributes, setAttributes } ) {
 					) }
 					<ToggleControl
 						__nextHasNoMarginBottom
-						label={ __( 'Float the button on phones', 'vip-blocks' ) }
+						label={ __(
+							'Float the button on phones',
+							'vip-blocks'
+						) }
 						help={ __(
 							'Appears after the first screen, while this block is out of view. One per page.',
 							'vip-blocks'
@@ -78,7 +83,9 @@ function Edit( { attributes, setAttributes } ) {
 				<HeadingTag className="wp-block-vip-blocks-booking-cta__heading">
 					<PlainText
 						value={ heading }
-						onChange={ ( value ) => setAttributes( { heading: value } ) }
+						onChange={ ( value ) =>
+							setAttributes( { heading: value } )
+						}
 						placeholder={ __( 'Ready to talk?', 'vip-blocks' ) }
 						aria-label={ __( 'Heading', 'vip-blocks' ) }
 					/>
@@ -87,7 +94,10 @@ function Edit( { attributes, setAttributes } ) {
 					className="wp-block-vip-blocks-booking-cta__text"
 					value={ text }
 					onChange={ ( value ) => setAttributes( { text: value } ) }
-					placeholder={ __( 'One line on what the call covers.', 'vip-blocks' ) }
+					placeholder={ __(
+						'One line on what the call covers.',
+						'vip-blocks'
+					) }
 					aria-label={ __( 'Text', 'vip-blocks' ) }
 				/>
 				<span className="wp-block-vip-blocks-booking-cta__button wp-element-button">

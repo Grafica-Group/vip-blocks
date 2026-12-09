@@ -8,9 +8,9 @@ import { SelectControl } from '@wordpress/components';
  * Heading level picker. H1 is left out on purpose: the page title is the H1
  * (Design Reviewer Checklist: «All pages have a title (h1)», hierarchy kept).
  *
- * @param {Object}   props
- * @param {number}   props.value    Current level.
- * @param {Function} props.onChange Setter.
+ * @param {Object}                  props
+ * @param {number}                  props.value    Current level.
+ * @param {(level: number) => void} props.onChange Setter.
  */
 export default function HeadingLevel( { value, onChange } ) {
 	return (

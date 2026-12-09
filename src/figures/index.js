@@ -51,14 +51,19 @@ function Edit( { attributes, setAttributes } ) {
 							'vip-blocks'
 						) }
 						value={ source }
-						onChange={ ( value ) => setAttributes( { source: value } ) }
+						onChange={ ( value ) =>
+							setAttributes( { source: value } )
+						}
 					/>
 				</PanelBody>
 				{ items.map( ( item, index ) => (
 					<PanelBody
 						key={ index }
-						/* translators: %d: figure number. */
-						title={ sprintf( __( 'Figure %d', 'vip-blocks' ), index + 1 ) }
+						title={ sprintf(
+							/* translators: %d: figure number. */
+							__( 'Figure %d', 'vip-blocks' ),
+							index + 1
+						) }
 						initialOpen={ false }
 					>
 						<TextControl
@@ -80,7 +85,9 @@ function Edit( { attributes, setAttributes } ) {
 							isDestructive
 							onClick={ () =>
 								setAttributes( {
-									items: items.filter( ( _, i ) => i !== index ),
+									items: items.filter(
+										( _, i ) => i !== index
+									),
 								} )
 							}
 						>
@@ -93,32 +100,52 @@ function Edit( { attributes, setAttributes } ) {
 				<HeadingTag className="wp-block-vip-blocks-figures__heading">
 					<PlainText
 						value={ heading }
-						onChange={ ( value ) => setAttributes( { heading: value } ) }
+						onChange={ ( value ) =>
+							setAttributes( { heading: value } )
+						}
 						placeholder={ __( 'Heading (optional)', 'vip-blocks' ) }
 						aria-label={ __( 'Heading', 'vip-blocks' ) }
 					/>
 				</HeadingTag>
+				{ /* Safari drops list semantics under list-style: none; the role restores them. */ }
+				{ /* eslint-disable-next-line jsx-a11y/no-redundant-roles */ }
 				<ul className="wp-block-vip-blocks-figures__list" role="list">
 					{ items.map( ( item, index ) => (
-						<li key={ index } className="wp-block-vip-blocks-figures__item">
+						<li
+							key={ index }
+							className="wp-block-vip-blocks-figures__item"
+						>
 							<span className="wp-block-vip-blocks-figures__value">
 								{ item.prefix }
 								<PlainText
 									value={ item.value }
-									onChange={ ( v ) => update( index, 'value', v ) }
+									onChange={ ( v ) =>
+										update( index, 'value', v )
+									}
 									placeholder="0"
-									/* translators: %d: figure number. */
-									aria-label={ sprintf( __( 'Figure %d value', 'vip-blocks' ), index + 1 ) }
+									aria-label={ sprintf(
+										/* translators: %d: figure number. */
+										__( 'Figure %d value', 'vip-blocks' ),
+										index + 1
+									) }
 								/>
 								{ item.suffix }
 							</span>
 							<PlainText
 								className="wp-block-vip-blocks-figures__label"
 								value={ item.label }
-								onChange={ ( v ) => update( index, 'label', v ) }
-								placeholder={ __( 'What it measures', 'vip-blocks' ) }
-								/* translators: %d: figure number. */
-								aria-label={ sprintf( __( 'Figure %d label', 'vip-blocks' ), index + 1 ) }
+								onChange={ ( v ) =>
+									update( index, 'label', v )
+								}
+								placeholder={ __(
+									'What it measures',
+									'vip-blocks'
+								) }
+								aria-label={ sprintf(
+									/* translators: %d: figure number. */
+									__( 'Figure %d label', 'vip-blocks' ),
+									index + 1
+								) }
 							/>
 						</li>
 					) ) }
@@ -127,7 +154,9 @@ function Edit( { attributes, setAttributes } ) {
 					<Button
 						variant="secondary"
 						onClick={ () =>
-							setAttributes( { items: [ ...items, { ...EMPTY } ] } )
+							setAttributes( {
+								items: [ ...items, { ...EMPTY } ],
+							} )
 						}
 					>
 						{ __( 'Add figure', 'vip-blocks' ) }

@@ -34,6 +34,7 @@
 
 	// DS29: phones only, floating, no bar or background band behind it.
 	@media (max-width: 768px) {
+
 		&__float:not([hidden]) {
 			display: inline-flex;
 			position: fixed;
@@ -45,6 +46,7 @@
 	}
 
 	@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+
 		&__float:not([hidden]) {
 			animation: vip-blocks-float-in 200ms ease-out;
 		}
@@ -53,12 +55,14 @@
 
 // WCAG 2.4.11: keep focused elements clear of the floating button.
 @media (max-width: 768px) {
+
 	html.vip-blocks-has-float {
 		scroll-padding-bottom: 5rem;
 	}
 }
 
 @keyframes vip-blocks-float-in {
+
 	from {
 		opacity: 0;
 		transform: translateY(0.5rem);
